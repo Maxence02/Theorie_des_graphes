@@ -37,9 +37,6 @@ def main():
             # Vérifie si c'est un graphe d'ordonnancement valide
             if not verif_circuit(tab) and not verif_circuit(tab):
 
-                # Affichage utilisateur
-                choix_action(num)
-
                 # Les calculs
                 rang = rang_sommet(copy.deepcopy(tab))
                 calendrier_tots = calendrier_tot(tab, rang)
@@ -47,21 +44,25 @@ def main():
                 marge_tots = marge_tot(calendrier_tots, calendrier_tards)
                 chemin_critiques = chemins_critiques(marge_tots, calendrier_tots, tab)
 
-                # Demande à l'utilisateur de choisir ce qu'il veut afficher (dans le cas où le graphe est valide)
-                choice = 99231
-                while choice != 0:
+                op = True
+                while op != False:
 
+                    # Demande à l'utilisateur l'action qu'il veut effectuer
+                    choice = choix_action(num)
+                    if choice == False:
+                        op = False
+                    else :
                     #Affichage selon les choix
-                    if choice == 1:
-                        afficher_rangs(rang)
-                    if choice == 2:
-                        afficher_calendrier_tot(calendrier_tots)
-                    if choice == 3:
-                        afficher_calendrier_tard(calendrier_tards)
-                    if choice == 4:
-                        afficher_marges(marge_tots)
-                    if choice == 5:
-                        afficher_chemins_critiques(chemin_critiques)
+                        if choice == 1:
+                            afficher_rangs(rang)
+                        if choice == 2:
+                            afficher_calendrier_tot(calendrier_tots)
+                        if choice == 3:
+                            afficher_calendrier_tard(calendrier_tards)
+                        if choice == 4:
+                            afficher_marges(marge_tots)
+                        if choice == 5:
+                            afficher_chemins_critiques(chemin_critiques)
 
             else:
                 print_red("\nLe graphe ne respecte pas les propriétés nécessaires.")

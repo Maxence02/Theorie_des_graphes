@@ -175,19 +175,28 @@ def choix_tableau():
 
 # Demande à l'utilisateur de choisir une action à afficher
 def choix_action(num):
-    print_green("\n=====================       Menu Principal       =====================\n")
-    print("Numéro :", num, "\n")
-    print_light_green("Le graphe est un graphe d’ordonnancement valide.")
+    while True:
+        try:
+            # Affichage utilisateur
+            print_green("\n=====================       Menu Principal       =====================\n")
+            print("Numéro :", num, "\n")
+            print_light_green("Le graphe est un graphe d’ordonnancement valide.")
 
-    print("1: Afficher les rangs des sommets")
-    print("2: Afficher les calendriers au plus tôt")
-    print("3: Afficher les calendriers au plus tard")
-    print("4: Afficher les marges")
-    print("5: Afficher le(s) chemin(s) critique(s)")
-    print_yellow("0: Changer de graphe\n")
+            print("1: Afficher les rangs des sommets")
+            print("2: Afficher les calendriers au plus tôt")
+            print("3: Afficher les calendriers au plus tard")
+            print("4: Afficher les marges")
+            print("5: Afficher le(s) chemin(s) critique(s)")
+            print_yellow("0: Changer de graphe\n")
+            print_light_green("\nVeuillez choisir une action de 1 à 5")
+            choix = int(input(">>> "))
 
-    try:
-        choice = int(input(">>> "))
-    except ValueError:
-        print_red(">>>>>> Veuillez entrer un ENTIER <<<<<<<")
+            if choix == 0:
+                return False
+            if 1 <= choix <= 5:
+                return choix
+            else :
+                print_red("\n>>> Veuillez saisir un nombre ENTIER valide <<<\n")
 
+        except ValueError:
+            print_red("\n>>> Veuillez saisir un nombre ENTIER valide <<<\n")
