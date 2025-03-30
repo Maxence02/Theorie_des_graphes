@@ -1,14 +1,14 @@
 def predecesseur(tab,sommet):
     liste = []
     for i in range(len(tab)):
-        if (tab[i][sommet] != 'X') and (i!=sommet):
+        if (tab[i][sommet] != '.') and (i!=sommet):
             liste.append(i)
     return liste
 
 def successeur(tab,sommet):
     liste = []
     for i in range(len(tab)):
-        if (tab[sommet][i] != 'X') and (i!=sommet):
+        if (tab[sommet][i] != '.') and (i!=sommet):
             liste.append(i)
     return liste
 
@@ -23,7 +23,7 @@ def verif_circuit(tab):
 
     #On regarde la diagonale
     for i in range(len(fermeture_transitive)):
-        if fermeture_transitive[i][i]!='X':
+        if fermeture_transitive[i][i]!='.':
             return True
 
     return False
@@ -31,10 +31,8 @@ def verif_circuit(tab):
 def verif_arc_neg(tab):
     for i in tab:
         for j in i:
-            if j!='X' and int(j)<0:
+            if j!='.' and int(j)<0:
                 return True
     return False
-
-
 
 

@@ -1,5 +1,6 @@
 from sommet import *
 from verification import *
+from manip_graphes import *
 
 def tab(nb_of_lignes): #construction d'un tableau vide ( valeurs 0 )
     Liste_def = []
@@ -92,13 +93,29 @@ def main():
     lignes = f.readlines()  # Retourne une liste
     tab = put_values_in_tab(lignes)
     afficher_tab(tab)
-    #print(verif_circuit(tab))
-    #print(verif_arc_neg(tab))
-    
-    print("liste de rang :",rang_sommet(tab))
-    
-    
-    
-    
+    print("\n"*5,tab)
+
+    rang = rang_sommet(tab)
+    print(rang)
+
+    tab = put_values_in_tab(lignes)
+
+
+    print(verif_circuit(tab))
+    print(verif_arc_neg(tab))
+
+
+    calendrier_tots = calendrier_tot(tab, rang)
+    print(calendrier_tots)
+
+    calendrier_tards = calendrier_tard(calendrier_tot(tab, rang), tab)
+    print(calendrier_tards)
+
+    marge_tots = marge_tot(calendrier_tot(tab, rang), calendrier_tard(calendrier_tot(tab, rang), tab))
+    print(marge_tots)
+
+    chemin_critiques = chemin_critique(marge_tot(calendrier_tot(tab, rang), calendrier_tard(calendrier_tot(tab, rang), tab)), rang,tab)
+    print(chemin_critiques)
 
 main()
+
