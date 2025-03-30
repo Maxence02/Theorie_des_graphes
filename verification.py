@@ -1,3 +1,9 @@
+# Project Théorie des Graphes: Ordonnancement
+# Professeur: Noureddine BENTHAMI
+# Mars 2025
+
+# Par Bastien Peltier, Nathan Pégé, Sébastien XU, Maxence Durand, Matthieu BACHELERIE
+
 def predecesseur(tab,sommet):
     liste = []
     for i in range(len(tab)):

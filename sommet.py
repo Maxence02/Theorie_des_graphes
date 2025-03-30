@@ -1,3 +1,8 @@
+# Project Théorie des Graphes: Ordonnancement
+# Professeur: Noureddine BENTHAMI
+# Mars 2025
+
+# Par Bastien Peltier, Nathan Pégé, Sébastien XU, Maxence Durand, Matthieu BACHELERIE
 
 
 def jesuisdanstamatrice(list,n):
