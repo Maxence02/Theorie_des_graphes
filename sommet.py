@@ -5,6 +5,8 @@
 # Par Bastien Peltier, Nathan Pégé, Sébastien XU, Maxence Durand, Matthieu BACHELERIE
 
 
+############### Fontions permettant le calcul des rangs des sommets ##############
+
 def jesuisdanstamatrice(list,n):
     for x in range(len(list)):
         for y in range(len(list[x])):

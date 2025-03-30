@@ -4,7 +4,11 @@
 
 # Par Bastien Peltier, Nathan Pégé, Sébastien XU, Maxence Durand, Matthieu BACHELERIE
 
+# Import
 from verification import *
+
+
+############## Fontions permettant le calcul des calendriers, marges et chemins critiques ##############
 
 def trouver_le_cout(tab, i, j):
     """Renvoie le coût de la tâche entre les sommets i → j"""

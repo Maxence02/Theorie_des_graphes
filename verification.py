@@ -4,6 +4,8 @@
 
 # Par Bastien Peltier, Nathan Pégé, Sébastien XU, Maxence Durand, Matthieu BACHELERIE
 
+############### Fonctions permettant les vérifications ##############
+
 def predecesseur(tab,sommet):
     liste = []
     for i in range(len(tab)):
@@ -40,5 +42,3 @@ def verif_arc_neg(tab):
             if j!='.' and int(j)<0:
                 return True
     return False
-
-

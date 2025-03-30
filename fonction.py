@@ -5,7 +5,7 @@
 # Par Bastien Peltier, Nathan Pégé, Sébastien XU, Maxence Durand, Matthieu Bachelerie
 
 
-def tab(nb_of_lignes):  # construction d'un tableau vide ( valeurs 0 )
+def tab(nb_of_lignes):  # Construction d'un tableau vide ( valeurs 0 )
     Liste_def = []
 
     for x in range(nb_of_lignes):
@@ -15,7 +15,7 @@ def tab(nb_of_lignes):  # construction d'un tableau vide ( valeurs 0 )
     return Liste_def
 
 
-def afficher_tab(tab):  # affichage d'un tableau
+def afficher_tab(tab):  # Affichage d'un tableau
     for i in range(0, len(tab)):
         if (i == 0):
             print("     a ", end="")
@@ -43,7 +43,7 @@ def afficher_tab(tab):  # affichage d'un tableau
         print()
 
 
-def tab_cout(list):  # doit être transformé au préalable
+def tab_cout(list):  # Doit être transformé au préalable
     liste_cost = []
     for x in range(len(list)):  # lignes
         liste_cost.append(list[x][1])
@@ -59,7 +59,7 @@ def afficher_ligne(tab):
         print(end='')
 
 
-# la transformation en question
+# La transformation en question
 def transform_to_tab(lignes):  # enlève les espaces et met le tableau sous la forme (ligne/cout/list de prédécesseur)
     list = []
     for ligne in lignes:
@@ -68,7 +68,7 @@ def transform_to_tab(lignes):  # enlève les espaces et met le tableau sous la f
     return list
 
 
-# on ajoute les valeurs avec les coûts dans le tableau final
+# On ajoute les valeurs avec les coûts dans le tableau final
 def put_values_in_tab(lignes):
     tabe = transform_to_tab(lignes)
     list_destination = []  # liste qui ont un suivant
@@ -95,7 +95,10 @@ def put_values_in_tab(lignes):
 
     return liste_final
 
+
+################## Fonctions pour l'affichage des calculs ##################
 def afficher_rangs(rangs):
+    print("\nRangs des sommets :")
     for i, rang in enumerate(rangs):
         print(f"Rang {i} : {', '.join(map(str, rang))}")
 
@@ -123,6 +126,7 @@ def afficher_chemins_critiques(chemins):
         print(" -> ".join(map(str, chemins)))
 
 
+# Juste pour ajouter un peu de couleurs ...
 def print_red(message):
     # Code d'échappement ANSI pour définir la couleur du texte sur rouge vif (91)
     print("\033[1;91m",end="")  # Rouge vif
@@ -139,11 +143,17 @@ def print_yellow(message):
     print(message, end="")
     print("\033[0m")
 
+def print_green(message):
+    print("\033[1;32m", end="")
+    print(message, end="")
+    print("\033[0m")
+
 def print_light_green(message):
     print("\033[1;92m", end="")
     print(message, end="")
     print("\033[0m")
 
+# Demande à l'utilisateur de choisir un tableau
 def choix_tableau():
     while True:
         try:
@@ -161,3 +171,23 @@ def choix_tableau():
 
         except ValueError:
             print_red("\n>>> Veuillez saisir un nombre ENTIER valide <<<\n")
+
+
+# Demande à l'utilisateur de choisir une action à afficher
+def choix_action(num):
+    print_green("\n=====================       Menu Principal       =====================\n")
+    print("Numéro :", num, "\n")
+    print_light_green("Le graphe est un graphe d’ordonnancement valide.")
+
+    print("1: Afficher les rangs des sommets")
+    print("2: Afficher les calendriers au plus tôt")
+    print("3: Afficher les calendriers au plus tard")
+    print("4: Afficher les marges")
+    print("5: Afficher le(s) chemin(s) critique(s)")
+    print_yellow("0: Changer de graphe\n")
+
+    try:
+        choice = int(input(">>> "))
+    except ValueError:
+        print_red(">>>>>> Veuillez entrer un ENTIER <<<<<<<")
+
