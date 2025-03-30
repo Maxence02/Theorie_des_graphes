@@ -9,7 +9,12 @@ from sommet import *
 from verification import *
 from manip_graphes import *
 from fonction import *
+from trace import *
 import copy
+import os
+
+if not os.path.exists("trace"):
+    os.makedirs("trace")
 
 
 def main():
@@ -33,6 +38,7 @@ def main():
             tab = put_values_in_tab(lignes)
             #Affichage du tableau
             afficher_tab(tab)
+            ecrire_tab(tab, num) # Trace du tableau
 
             # Vérifie si c'est un graphe d'ordonnancement valide
             if not verif_circuit(tab) and not verif_circuit(tab):
@@ -43,6 +49,13 @@ def main():
                 calendrier_tards = calendrier_tard(calendrier_tots, tab)
                 marge_tots = marge_tot(calendrier_tots, calendrier_tards)
                 chemin_critiques = chemins_critiques(marge_tots, calendrier_tots, tab)
+
+                # Fonctions pour les traces
+                ecrire_rangs(rang, num)
+                ecrire_calendrier_tot(calendrier_tots, num)
+                ecrire_calendrier_tard(calendrier_tards, num)
+                ecrire_marges(marge_tots, num)
+                ecrire_chemins_critiques(chemin_critiques, num)
 
                 op = True
                 while op != False:

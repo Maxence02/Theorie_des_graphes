@@ -1,0 +1,68 @@
+afficher tableau :
+   a   1   2   3   4   5   6   7   8   9  10   o
+ a  .   .   .   .  0    .  0   0    .   .   .   .
+ 1  .   .   .   .   .   .   .   .   .  1    .   .
+ 2  .   .   .   .   .   .   .   .   .   .   .  2 
+ 3  .   .   .   .   .   .   .   .   .  3    .   .
+ 4  .  4    .   .   .  4    .   .   .   .   .   .
+ 5  .   .   .   .   .   .   .   .  5    .   .   .
+ 6  .   .   .  6    .   .   .   .   .   .  6    .
+ 7  .   .  7    .   .   .   .   .  7    .   .   .
+ 8  .   .   .   .   .   .   .   .   .  8    .   .
+ 9  .   .   .   .   .   .   .   .   .   .   .  9 
+10  .  10   .   .   .   .   .   .   .   .   .   .
+ o  .   .   .   .   .   .   .   .   .   .   .   .
+ 
+afficher rangs :
+Rang 0 : 0
+Rang 1 : 4, 6, 7
+Rang 2 : 2, 3, 5, 10
+Rang 3 : 1, 8
+Rang 4 : 9
+Rang 5 : 11
+
+afficher calendrier au plus tôt :
+État 0 : 0
+État 1 : 16
+État 2 : 7
+État 3 : 6
+État 4 : 0
+État 5 : 4
+État 6 : 0
+État 7 : 0
+État 8 : 9
+État 9 : 17
+État 10 : 6
+État 11 : 26
+
+afficher calendrier au plus tard :
+État 0 : 0
+État 1 : 16
+État 2 : 24
+État 3 : 14
+État 4 : 0
+État 5 : 4
+État 6 : 0
+État 7 : 0
+État 8 : 9
+État 9 : 17
+État 10 : 6
+État 11 : 26
+
+afficher marges :
+État 0 : 0
+État 1 : 0
+État 2 : 17
+État 3 : 8
+État 4 : 0
+État 5 : 0
+État 6 : 0
+État 7 : 0
+État 8 : 0
+État 9 : 0
+État 10 : 0
+État 11 : 0
+
+afficher chemins critiques :
+0 -> 4 -> 5 -> 8 -> 9 -> 11
+0 -> 6 -> 10 -> 1 -> 9 -> 11

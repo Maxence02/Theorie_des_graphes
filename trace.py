@@ -1,8 +1,12 @@
-import os
+# Project Théorie des Graphes: Ordonnancement
+# Professeur: Noureddine BENTHAMI
+# Mars 2025
 
-if not os.path.exists("trace"):
-    os.makedirs("trace")
-    
+# Par Bastien Peltier, Nathan Pégé, Sébastien XU, Maxence Durand, Matthieu BACHELERIE
+
+
+###################### Fonctions pour les traces ######################
+
 def vider_fichier(table):
     """Vide le fichier."""
     nom_fichier = f"trace/table_{table}.txt"
